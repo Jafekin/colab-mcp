@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "colab-mcp"
+version = "0.1.0"
+description = "MCP server giving AI agents a native local-terminal-like experience on Google Colab runtimes"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Jiahui Chen" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "google-colab",
+    "colab",
+    "terminal",
+    "pty",
+    "ssh",
+    "ai-agent",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Shells",
+]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "mcp>=2.0.0",
+    "google-colab-cli>=0.8.1",
+    "asyncssh>=2.19.0",
+    "websockets>=14.0",
+    "python-socks[asyncio]>=2.5.0",
+    "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jafekin/colab-mcp"
+Repository = "https://github.com/Jafekin/colab-mcp"
+Issues = "https://github.com/Jafekin/colab-mcp/issues"
+
+[project.scripts]
+colab-mcp = "colab_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/colab_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "live: marks tests that connect to a real Google Colab runtime",
+]
