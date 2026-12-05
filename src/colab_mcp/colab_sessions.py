@@ -146,6 +146,13 @@ class ColabSessionBridge:
                 use_public_api = env_pub.lower() in ("1", "true", "yes")
         self.use_public_api = use_public_api
 
+        state_path = os.path.expanduser(
+            self.config_path or "~/.config/colab-cli/sessions.json"
+        )
+        state_dir = os.path.dirname(state_path)
+        if state_dir:
+            os.makedirs(state_dir, exist_ok=True)
+        os.makedirs(os.path.expanduser("~/.config/colab-cli"), exist_ok=True)
         self._store = StateStore(self.config_path)
         self._settings_store = SettingsStore()
         self._history = HistoryLogger()
