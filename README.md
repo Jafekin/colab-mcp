@@ -1,6 +1,8 @@
 # colab-mcp
 
+[![CI](https://github.com/Jafekin/colab-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Jafekin/colab-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12 | 3.13](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB.svg)](pyproject.toml)
 
 一个让 AI Agent 在 **Google Colab 远程 VM** 上获得与**本地终端完全一致输入/输出体验**的 MCP Server。
 
